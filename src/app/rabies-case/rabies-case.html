@@ -1,0 +1,110 @@
+<div class="container" style="width: 100%">
+       <div class="row">
+           <div class="col-3"></div>
+           <div class="col-6" style="text-align: center; margin-top: 20px;">
+
+
+               <h1>{{title()}}</h1>
+
+
+               <!-- Add Records Area-->
+
+
+               <input type="text" [value]="patientName()" style="margin-right: 5px; margin-top: 5px;"
+               (input)="patientName.set($any($event.target).value)" placeholder="Patient Name">
+
+
+               <input type="number" [value]="patientAge()"
+               (input)="patientAge.set($any($event.target).valueAsNumber)" placeholder="Patient Age">
+
+
+               <input type="text" [value]="patientGender()" style="margin-right: 5px; margin-top: 5px;"
+               (input)="patientGender.set($any($event.target).value)" placeholder="Patient Gender">
+
+
+               <input type="text" [value]="animalType()"
+               (input)="animalType.set($any($event.target).value)" placeholder="Animal Type">
+
+
+               <input type="text" [value]="treatmentProvided()" style="margin-right: 5px; margin-top: 5px;"
+               (input)="treatmentProvided.set($any($event.target).value)" placeholder="Treatment">
+
+
+               <input type="text" [value]="rabiesStatus()"
+               (input)="rabiesStatus.set($any($event.target).value)" placeholder="Rabies Status">
+
+
+               <input type="text" [value]="recordDate()" style="margin-right: 5px; margin-top: 5px;"
+               (input)="recordDate.set($any($event.target).value)" placeholder="Date"> <br>
+
+
+               <button class="btn btn-dark" (click)="addRecord()" style="margin-right: 5px; margin-top: 5px; margin-bottom: 20px">Add Record</button>
+
+
+           <div class="col-3"></div>
+
+
+           </div>
+
+
+           <hr>
+
+
+           <div class="row">
+
+
+               <!-- List Records Area-->
+
+
+               <h1>RECORDS</h1>
+
+
+               <hr>
+
+
+               <p>Name, Age, Gender, Animal Type, Treatment</p>
+
+
+               <div *ngFor="let record of records" style="margin: 0; margin-bottom:10px;">
+
+
+                   <input [value]="record.name" (input)="record.name = $any($event.target).value">
+                   <input type="number" [value]="record.age" (input)="record.age =
+                   $any($event.target).valueAsNumber">
+
+
+                   <input [value]="record.gender" (input)="record.gender = $any($event.target).value">
+
+
+                   <input [value]="record.type" (input)="record.type = $any($event.target).value">
+
+
+                   <input [value]="record.treatment" (input)="record.treatment = $any($event.target).value">
+
+
+                   <input [value]="record.status" (input)="record.status = $any($event.target).value">
+
+
+                   <input [value]="record.date" (input)="record.date = $any($event.target).value">
+
+
+                   <p>Status, Date</p>
+
+
+                   <button class="btn btn-dark" (click)="updateRecord(record.id, record.name,
+                   record.age, record.gender, record.sickness, record.treatment, record.physician, record.date)">Update</button> <br>
+
+
+                   <button class="btn btn-dark" (click)="deleteRecord(record.id)" style="margin-bottom: 10px">Delete</button>
+
+
+                   <hr>
+
+
+               </div>
+
+
+       </div>
+
+
+</div>

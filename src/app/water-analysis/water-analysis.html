@@ -1,0 +1,83 @@
+<div class="container" style="width: 100%">
+       <div class="row">
+           <div class="col-3"></div>
+           <div class="col-6" style="text-align: center; margin-top: 20px;">
+
+
+               <h1>{{title()}}</h1>
+
+
+               <!-- Add Records Area-->
+
+
+               <input type="text" [value]="analysisDate()" style="margin-right: 5px; margin-top: 5px;"
+               (input)="analysisDate.set($any($event.target).value)" placeholder="Analysis Date">
+
+
+               <input type="text" [value]="sourceAddress()" style="margin-right: 5px; margin-top: 5px;"
+               (input)="sourceAddress.set($any($event.target).value)" placeholder="Address">
+
+
+               <input type="text" [value]="waterStatus()" style="margin-right: 5px; margin-top: 5px;"
+               (input)="waterStatus.set($any($event.target).value)" placeholder="Water Status">
+
+
+               <input type="text" [value]="reportRemarks()" style="margin-right: 5px; margin-top: 5px;"
+               (input)="reportRemarks.set($any($event.target).value)" placeholder="Report Remarks">
+
+
+               <button class="btn btn-dark" (click)="addRecord()" style="margin-right: 5px; margin-top: 5px; margin-bottom: 20px">Add Record</button>
+
+
+           <div class="col-3"></div>
+
+
+           </div>
+
+
+           <hr>
+
+
+           <div class="row">
+
+
+               <!-- List Records Area-->
+
+
+               <h1>RECORDS</h1>
+
+
+               <hr>
+
+
+               <p>Date, Address, Status, Remarks</p>
+
+
+               <div *ngFor="let record of records" style="margin: 0; margin-bottom:10px;">
+
+
+                   <input [value]="record.date" (input)="record.date = $any($event.target).value">
+                   <input [value]="record.address" (input)="record.address = $any($event.target).value">
+                   <input [value]="record.status" (input)="record.status = $any($event.target).value">
+                   <input [value]="record.remarks" (input)="record.remarks = $any($event.target).value">
+
+
+                   <br><br>
+
+
+                   <button class="btn btn-dark" (click)="updateRecord(record.id, record.date, record.address, record.status, record.remarks)">Update</button> <br>
+
+
+                   <button class="btn btn-dark" (click)="deleteRecord(record.id)" style="margin-bottom: 10px">Delete</button>
+
+
+                   <hr>
+
+
+               </div>
+
+
+       </div>
+
+
+</div>
